@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anneler Günün Kutlu Olsun | Sevginin En Saf Hali</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Zarif Başlıklar), Dancing Script (El Yazısı) ve Plus Jakarta Sans (Okunabilir Gövde) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFBF7',
+                        blush: '#FDF2F4',
+                        rosePastel: '#F9D8E0',
+                        roseGold: '#C87D87',
+                        roseDeep: '#9E4755',
+                        goldAccent: '#D4A373',
+                        charcoal: '#4A3B3E'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Animasyonlar ve 3D Kart / Zarf Efektleri */
+        body {
+            background-color: #FFFBF7;
+            color: #4A3B3E;
+            overflow-x: hidden;
+        }
+
+        /* Uçuşan Yaprak ve Kalp Parçacıkları */
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(40px);
+                opacity: 0;
+            }
+        }
+
+        .floating-petal {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 40;
+            animation: floatDown linear infinite;
+        }
+
+        /* Yavaş Nabız Kalp Animasyonu */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2.4s infinite ease-in-out;
+        }
+
+        /* 3D Çevrilebilir Kartlar (Sevgi Nedenleri) */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Etkileşimli Zarf Animasyonu */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            height: 290px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #E8B4BC, #D6949F);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -15px rgba(158, 71, 85, 0.25);
+        }
+        .envelope-letter {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            height: 250px;
+            background: #FFFDFB;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), z-index 0.2s;
+            z-index: 2;
+            border: 1px solid #F3DCE0;
+            overflow-y: auto;
+        }
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-135px);
+            height: 310px;
+            z-index: 15;
+            box-shadow: 0 20px 35px -10px rgba(158, 71, 85, 0.22);
+        }
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        /* Sol ve Sağ Zarf Kanatları */
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 225px solid #F4CDD4;
+            border-top: 145px solid transparent;
+            border-bottom: 145px solid transparent;
+        }
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border-right: 225px solid #EFBFC8;
+            border-top: 145px solid transparent;
+            border-bottom: 145px solid transparent;
+        }
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            border-bottom: 165px solid #F8D9DF;
+            border-left: 220px solid transparent;
+            border-right: 220px solid transparent;
+            z-index: 6;
+            pointer-events: none;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            border-top: 165px solid #DF9DA8;
+            border-left: 220px solid transparent;
+            border-right: 220px solid transparent;
+            transform-origin: top center;
+            transition: transform 0.6s ease, z-index 0.3s;
+            z-index: 8;
+            pointer-events: none;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 138px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at 30% 30%, #B85262, #873240);
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FCE8EC;
+            box-shadow: 0 6px 14px rgba(135, 50, 64, 0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Polaroid Kart Stili */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 14px 14px 22px 14px;
+            box-shadow: 0 12px 30px -8px rgba(74, 59, 62, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid-card:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            box-shadow: 0 22px 40px -10px rgba(158, 71, 85, 0.22);
+            z-index: 20;
+        }
+
+        /* Çiçek Buketi Sahnede Zıplama Efekti */
+        @keyframes popFlower {
+            0% { transform: scale(0) translateY(30px) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(1.15) translateY(-5px) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) translateY(0) rotate(var(--rot, 0deg)); opacity: 1; }
+        }
+        .flower-item {
+            animation: popFlower 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8B4BC;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C87D87;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rosePastel selection:text-roseDeep">
+
+    <!-- Uçuşan Yaprak & Kalp Katmanı -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cream/85 backdrop-blur-md border-b border-rosePastel/50 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-full bg-blush border border-rosePastel flex items-center justify-center text-roseDeep group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-heart text-sm animate-heartbeat"></i>
+                </span>
+                <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-roseDeep">Sevgiyle Anneme</span>
+            </a>
+
+            <!-- Masaüstü Menü -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
+                <a href="#mektup" class="hover:text-roseDeep transition-colors">Aşk Mektubu</a>
+                <a href="#nedenler" class="hover:text-roseDeep transition-colors">Sevgi Nedenleri</a>
+                <a href="#anilar" class="hover:text-roseDeep transition-colors">Anı Duvarı</a>
+                <a href="#buket" class="px-4 py-2 rounded-full bg-roseDeep text-white hover:bg-roseGold transition-colors shadow-sm">
+                    <i class="fa-solid fa-spa mr-1.5"></i>Çiçek Buketi Hazırla
+                </a>
+            </nav>
+
+            <!-- Mobil Menü Butonu -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-roseDeep hover:bg-blush" aria-label="Menüyü Aç">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-rosePastel px-6 py-4 space-y-3">
+            <a href="#mektup" class="block py-2 text-charcoal hover:text-roseDeep font-medium">Aşk Mektubu</a>
+            <a href="#nedenler" class="block py-2 text-charcoal hover:text-roseDeep font-medium">Sevgi Nedenleri</a>
+            <a href="#anilar" class="block py-2 text-charcoal hover:text-roseDeep font-medium">Anı Duvarı</a>
+            <a href="#buket" class="block py-2.5 text-center rounded-full bg-roseDeep text-white font-medium">Çiçek Buketi Hazırla</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (Karşılama Alanı) -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden bg-gradient-to-b from-blush via-cream to-cream">
+        <!-- Dekoratif Arka Plan Işıkları -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-rosePastel/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-goldAccent/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-rosePastel shadow-sm mb-6">
+                <i class="fa-solid fa-heart text-roseDeep text-xs"></i>
+                <span class="text-xs sm:text-sm font-medium tracking-widest uppercase text-roseGold">Koşulsuz Şefkatin ve Merhametin Adı</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold text-roseDeep leading-tight mb-4">
+                Anneler Günün <br class="sm:hidden"> Kutlu Olsun
+            </h1>
+
+            <p class="font-script text-3xl sm:text-4xl md:text-5xl text-roseGold mb-6">
+                Sevginin En Saf Hali...
+            </p>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-charcoal/80 leading-relaxed mb-10 font-light">
+                Dünyadaki tüm çiçekler bir araya gelse, senin bir tek gülüşünün sıcaklığına ve kalbindeki o sonsuz sevgiye yetişemez. Varlığın hayatımın en güzel mucizesi, iyi ki benim annemsin.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#mektup" class="w-full sm:w-auto px-8 py-4 rounded-full bg-roseDeep text-white font-medium shadow-lg shadow-roseDeep/25 hover:bg-roseGold hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Annene Özel Mektup Yaz</span>
+                </a>
+                <a href="#buket" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-roseDeep border border-rosePastel font-medium hover:bg-blush transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span>Sevgi Buketi Oluştur</span>
+                </a>
+            </div>
+
+            <!-- Zarif Çiçeksi Ayırıcı -->
+            <div class="mt-16 flex items-center justify-center gap-4 text-roseGold/60">
+                <span class="h-px w-16 sm:w-24 bg-rosePastel"></span>
+                <i class="fa-solid fa-heart text-sm"></i>
+                <i class="fa-solid fa-spa text-base"></i>
+                <i class="fa-solid fa-heart text-sm"></i>
+                <span class="h-px w-16 sm:w-24 bg-rosePastel"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ETKİLEŞİMLİ SEVGİ MEKTUBU & KİŞİSELLEŞTİRME KARTI -->
+    <section id="mektup" class="py-20 px-4 sm:px-6 bg-cream relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-roseGold">Kalpten Kalbe Dokunuş</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseDeep mt-2 mb-4">Kişisel Sevgi Mektubun</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base">
+                    Annenin adını ve ona söylemek istediğin en içten cümleleri yaz; ardından zarfın üzerindeki mühre dokunarak mektubunu aç.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Sol Panel: Özelleştirme Formu -->
+                <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl border border-rosePastel/70 shadow-xl shadow-rosePastel/20">
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="mom-name" class="block text-xs font-semibold uppercase tracking-wider text-roseDeep mb-1.5">Annenin Adı / Hitap</label>
+                                <input type="text" id="mom-name" value="Canım Annem" placeholder="Örn: Canım Annem Ayşe"
+                                    class="w-full px-4 py-3 rounded-2xl bg-blush/50 border border-rosePastel focus:outline-none focus:border-roseDeep text-charcoal text-sm transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-roseDeep mb-1.5">Senin Adın</label>
+                                <input type="text" id="sender-name" value="Seni Çok Seven Evladın" placeholder="Örn: Kızın Zeynep"
+                                    class="w-full px-4 py-3 rounded-2xl bg-blush/50 border border-rosePastel focus:outline-none focus:border-roseDeep text-charcoal text-sm transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Hazır Duygusal Mesaj Şablonları -->
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-roseDeep mb-2">Hazır Sevgi Mesajı Seç:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="applyPresetMessage(0)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-blush text-roseDeep border border-rosePastel hover:bg-roseDeep hover:text-white transition-colors">
+                                    ✨ Şükran & Minnet
+                                </button>
+                                <button type="button" onclick="applyPresetMessage(1)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-blush text-roseDeep border border-rosePastel hover:bg-roseDeep hover:text-white transition-colors">
+                                    🌸 Şiirsel Sevgi
+                                </button>
+                                <button type="button" onclick="applyPresetMessage(2)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-blush text-roseDeep border border-rosePastel hover:bg-roseDeep hover:text-white transition-colors">
+                                    🤍 Sıcak Sarılma
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="letter-body" class="block text-xs font-semibold uppercase tracking-wider text-roseDeep mb-1.5">Mektup Metni</label>
+                            <textarea id="letter-body" rows="4"
+                                class="w-full px-4 py-3 rounded-2xl bg-blush/50 border border-rosePastel focus:outline-none focus:border-roseDeep text-charcoal text-sm leading-relaxed transition-colors">Hayatımın her anında arkamdaki en güçlü dağ, karanlık günlerimde yolumu aydınlatan en parlak ışık oldun. Sabrın, şefkatin ve karşılıksız sevgin için sana sonsuz teşekkür ederim. Anneler Günün kutlu olsun!</textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <button type="button" id="toggle-envelope-btn" class="px-6 py-3 rounded-full bg-roseDeep text-white text-sm font-medium hover:bg-roseGold transition-all shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-envelope-open"></i>
+                                <span>Zarfı Aç / Kapat</span>
+                            </button>
+
+                            <button type="button" id="copy-letter-btn" class="px-5 py-3 rounded-full bg-blush text-roseDeep border border-rosePastel text-sm font-medium hover:bg-rosePastel/50 transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Mesajı Kopyala</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Panel: Animasyonlu Zarf Önizlemesi -->
+                <div class="lg:col-span-6 pt-28 pb-8 px-2 flex flex-col items-center">
+                    <div id="interactive-envelope" class="envelope-wrapper" title="Zarfı açmak veya kapatmak için tıklayın">
+                        <div class="envelope-back"></div>
+                        
+                        <!-- Zarfın İçindeki Mektup Kağıdı -->
+                        <div class="envelope-letter flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-rosePastel/60 pb-2 mb-3">
+                                    <span id="preview-mom" class="font-script text-2xl text-roseDeep font-bold">Canım Annem,</span>
+                                    <i class="fa-solid fa-heart text-roseGold text-sm"></i>
+                                </div>
+                                <p id="preview-body" class="font-serif text-base sm:text-lg text-charcoal leading-relaxed italic">
+                                    Hayatımın her anında arkamdaki en güçlü dağ, karanlık günlerimde yolumu aydınlatan en parlak ışık oldun. Sabrın, şefkatin ve karşılıksız sevgin için sana sonsuz teşekkür ederim. Anneler Günün kutlu olsun!
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-2 border-t border-rosePastel/40 text-right">
+                                <span class="text-xs text-charcoal/60 block">Sonsuz sevgimle,</span>
+                                <span id="preview-sender" class="font-script text-xl text-roseDeep font-semibold">Seni Çok Seven Evladın</span>
+                            </div>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-bottom"></div>
+                        <div class="envelope-flap"></div>
+
+                        <!-- Balmumu Kalp Mührü -->
+                        <div class="wax-seal">
+                            <i class="fa-solid fa-heart text-lg"></i>
+                        </div>
+                    </div>
+
+                    <p id="envelope-hint" class="mt-6 text-xs sm:text-sm text-roseGold font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-hand-pointer animate-bounce"></i>
+                        <span>Mektubu okumak için zarfın üzerindeki mühre dokun</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SEVGİ NEDENLERİ (Etkileşimli Çevrilebilir Kartlar) -->
+    <section id="nedenler" class="py-20 px-4 sm:px-6 bg-gradient-to-b from-blush/70 to-cream">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-roseGold">Seni Sen Yapan Güzellikler</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseDeep mt-2 mb-4">Seni Sevmemin Nedenleri</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base">
+                    Her bir kartın üzerine dokunarak kalbimdeki yerini anlatan küçük sevgi notlarını keşfet.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="reasons-grid">
+                <!-- Kartlar JavaScript ile zengin içerikle oluşturulacak -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ANI DUVARI & POLAROID FOTOĞRAF ÇERÇEVELERİ -->
+    <section id="anilar" class="py-20 px-4 sm:px-6 bg-cream">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-roseGold">Zamanın Durduğu Kareler</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseDeep mt-2">Sevgi Dolu Anı Duvarı</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-2 max-w-xl">
+                        Birlikte biriktirdiğimiz en kıymetli anılar... İstersen annenle çekildiğin özel bir fotoğrafı da bu duvara ekleyebilirsin.
+                    </p>
+                </div>
+
+                <!-- Kendi Fotoğrafını Ekleme Butonu -->
+                <div>
+                    <label for="photo-upload" class="cursor-pointer inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white border-2 border-dashed border-roseGold text-roseDeep font-medium text-sm hover:bg-blush transition-all shadow-sm">
+                        <i class="fa-solid fa-camera-retro text-roseGold"></i>
+                        <span>Annenle Fotoğrafını Ekle</span>
+                    </label>
+                    <input type="file" id="photo-upload" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <!-- Polaroid Galeri Izgarası -->
+            <div id="polaroid-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+                <!-- Polaroid 1 -->
+                <div class="polaroid-card rounded-2xl -rotate-2">
+                    <div class="aspect-[4/4] rounded-xl overflow-hidden bg-blush mb-4">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/400x400/F9D8E0/9E4755?text=Ilk+Adimlarim'"
+                             alt="Anne ve çocuk şefkati" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-roseDeep text-center">İlk gülüşüm, ilk sığınağım...</p>
+                    <span class="block text-center text-xs text-charcoal/50 mt-1">Sonsuz Şefkat</span>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="polaroid-card rounded-2xl rotate-2">
+                    <div class="aspect-[4/4] rounded-xl overflow-hidden bg-blush mb-4">
+                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/400x400/F9D8E0/9E4755?text=Sicak+Kahve+Sohbetleri'"
+                             alt="Anne ile sıcak sohbet" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-roseDeep text-center">Seninle içilen bir fincan çay bile bayram</p>
+                    <span class="block text-center text-xs text-charcoal/50 mt-1">En Güzel Sohbetler</span>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid-card rounded-2xl -rotate-1">
+                    <div class="aspect-[4/4] rounded-xl overflow-hidden bg-blush mb-4">
+                        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/400x400/F9D8E0/9E4755?text=Bahar+Cicekleri'"
+                             alt="Bahar çiçekleri" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-roseDeep text-center">Kalbin bahar bahçesi gibi çiçek açsın</p>
+                    <span class="block text-center text-xs text-charcoal/50 mt-1">Güzelliğin Yansıması</span>
+                </div>
+
+                <!-- Polaroid 4 (Kullanıcı Fotoğrafı Yüklediğinde Burası Güncellenir veya Yeni Eklenir) -->
+                <div id="custom-polaroid-slot" class="polaroid-card rounded-2xl rotate-2 border-2 border-dashed border-rosePastel">
+                    <div class="aspect-[4/4] rounded-xl overflow-hidden bg-blush/70 mb-4 flex flex-col items-center justify-center p-4 text-center">
+                        <img id="custom-photo-img" src="" alt="" class="hidden w-full h-full object-cover rounded-lg">
+                        <div id="custom-photo-placeholder" class="space-y-2">
+                            <i class="fa-solid fa-heart-circle-plus text-4xl text-roseGold/70"></i>
+                            <p class="text-xs text-charcoal/70 font-medium">Yukarıdaki butondan annenle olan fotoğrafını yükle</p>
+                        </div>
+                    </div>
+                    <input type="text" id="custom-photo-caption" value="İyi ki benim annemsin ♥"
+                        class="w-full font-script text-2xl text-roseDeep text-center bg-transparent border-b border-transparent focus:border-rosePastel focus:outline-none">
+                    <span class="block text-center text-xs text-charcoal/50 mt-1">Sizin Özel Anınız</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SANAL SEVGİ BUKETİ OLUŞTURUCU -->
+    <section id="buket" class="py-20 px-4 sm:px-6 bg-gradient-to-t from-blush via-blush/60 to-cream relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-roseGold">Solmayan Çiçekler</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseDeep mt-2 mb-4">Sanal Sevgi Buketi Hazırla</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base">
+                    Her çiçeğin annene fısıldadığı özel bir anlam var. Dilediğin çiçekleri seçerek kendi ellerinle eşsiz bir buket tasarla.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Sol: Çiçek Seçim Paneli -->
+                <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl border border-rosePastel shadow-xl shadow-rosePastel/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-roseDeep mb-4">1. Buketine Çiçek Ekle</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                            <!-- Gül -->
+                            <button type="button" onclick="addFlower('rose')" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-blush/60 hover:bg-rosePastel/50 border border-rosePastel transition-all text-left group">
+                                <span class="text-3xl group-hover:scale-125 transition-transform">🌹</span>
+                                <div>
+                                    <div class="font-semibold text-roseDeep text-sm">Kırmızı & Pembe Gül</div>
+                                    <div class="text-xs text-charcoal/70">Sonsuz Aşk ve Minnet</div>
+                                </div>
+                            </button>
+
+                            <!-- Lale -->
+                            <button type="button" onclick="addFlower('tulip')" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-blush/60 hover:bg-rosePastel/50 border border-rosePastel transition-all text-left group">
+                                <span class="text-3xl group-hover:scale-125 transition-transform">🌷</span>
+                                <div>
+                                    <div class="font-semibold text-roseDeep text-sm">Pembe Lale</div>
+                                    <div class="text-xs text-charcoal/70">Zarafet ve Şefkat</div>
+                                </div>
+                            </button>
+
+                            <!-- Papatya -->
+                            <button type="button" onclick="addFlower('daisy')" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-blush/60 hover:bg-rosePastel/50 border border-rosePastel transition-all text-left group">
+                                <span class="text-3xl group-hover:scale-125 transition-transform">🌼</span>
+                                <div>
+                                    <div class="font-semibold text-roseDeep text-sm">Bahar Papatyası</div>
+                                    <div class="text-xs text-charcoal/70">Saf Sevgi ve Masumiyet</div>
+                                </div>
+                            </button>
+
+                            <!-- Zambak / Kiraz Çiçeği -->
+                            <button type="button" onclick="addFlower('lily')" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-blush/60 hover:bg-rosePastel/50 border border-rosePastel transition-all text-left group">
+                                <span class="text-3xl group-hover:scale-125 transition-transform">🌸</span>
+                                <div>
+                                    <div class="font-semibold text-roseDeep text-sm">Beyaz Zambak & Bahar</div>
+                                    <div class="text-xs text-charcoal/70">Bağlılık ve Huzur</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-bold text-roseDeep mb-2">2. Buket Kurdelesine Not Yaz</h3>
+                        <input type="text" id="bouquet-note-input" maxlength="65" value="Dünyanın en güzel annesine sevgilerimle..."
+                            placeholder="Kurdele notunu buraya yaz..."
+                            class="w-full px-4 py-3 rounded-2xl bg-blush/50 border border-rosePastel focus:outline-none focus:border-roseDeep text-sm text-charcoal mb-4">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-rosePastel/50">
+                        <button type="button" onclick="clearBouquet()" class="px-4 py-2.5 rounded-full text-xs font-medium text-charcoal/70 hover:text-roseDeep hover:bg-blush transition-colors">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>Buketi Sıfırla
+                        </button>
+
+                        <button type="button" id="present-bouquet-btn" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-roseDeep to-roseGold text-white font-medium text-sm shadow-lg shadow-roseDeep/25 hover:scale-105 transition-transform flex items-center gap-2">
+                            <i class="fa-solid fa-gift"></i>
+                            <span>Buketi Annene Hediye Et</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sağ: Canlı Buket Vitrini -->
+                <div class="lg:col-span-6 bg-white/90 rounded-3xl border border-rosePastel p-6 sm:p-8 shadow-xl shadow-rosePastel/20 flex flex-col items-center justify-between relative min-h-[420px]">
+                    <div class="w-full flex items-center justify-between text-xs text-charcoal/60">
+                        <span>Seçilen Çiçek: <strong id="flower-count" class="text-roseDeep">5</strong> / 15</span>
+                        <span id="bouquet-meaning-badge" class="px-3 py-1 rounded-full bg-blush text-roseDeep font-medium">Aşk, Zarafet & Saf Sevgi</span>
+                    </div>
+
+                    <!-- Buket Görsel Sahnesi -->
+                    <div class="relative w-full max-w-xs h-72 flex flex-col items-center justify-end my-4">
+                        <!-- Çiçeklerin Dizileceği Alan -->
+                        <div id="bouquet-stage" class="relative w-64 h-48 flex items-end justify-center z-10">
+                            <!-- JavaScript ile başlangıç çiçekleri eklenecek -->
+                        </div>
+
+                        <!-- Zarif Buket Kağıdı ve Kurdele (SVG) -->
+                        <svg viewBox="0 0 240 150" class="w-60 h-36 -mt-8 z-20 drop-shadow-md">
+                            <!-- Arka Kağıt -->
+                            <polygon points="35,10 205,10 155,140 85,140" fill="#F9D8E0" stroke="#E5B3BE" stroke-width="2"/>
+                            <!-- Ön Sol Kanat -->
+                            <polygon points="35,10 125,65 95,140 85,140" fill="#FDF2F4" stroke="#E5B3BE" stroke-width="1.5"/>
+                            <!-- Ön Sağ Kanat -->
+                            <polygon points="205,10 115,65 145,140 155,140" fill="#F6C8D2" stroke="#E5B3BE" stroke-width="1.5"/>
+                            <!-- Alt Sap Kısmı -->
+                            <polygon points="88,125 152,125 142,148 98,148" fill="#E8A5B2"/>
+                            <!-- Fiyonk Kurdele -->
+                            <path d="M120,92 C95,72 80,98 116,96 C85,108 98,122 118,100" fill="#9E4755"/>
+                            <path d="M120,92 C145,72 160,98 124,96 C155,108 142,122 122,100" fill="#B55665"/>
+                            <circle cx="120" cy="95" r="6" fill="#D4A373"/>
+                        </svg>
+                    </div>
+
+                    <!-- Kurdele Not Kartı -->
+                    <div class="w-full max-w-md bg-blush/80 border border-rosePastel rounded-2xl px-5 py-3 text-center shadow-inner">
+                        <p id="bouquet-ribbon-text" class="font-script text-2xl text-roseDeep">
+                            "Dünyanın en güzel annesine sevgilerimle..."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-roseDeep text-cream py-12 px-4 text-center">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 text-rosePastel mb-1">
+                <i class="fa-solid fa-heart text-xl animate-heartbeat"></i>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Varlığın En Büyük Hediyemiz</h3>
+            <p class="text-rosePastel/90 text-sm max-w-lg mx-auto font-light">
+                Başta kendi annemiz olmak üzere, yüreğinde evlat sevgisi taşıyan, şefkatiyle dünyayı güzelleştiren tüm annelerin Anneler Günü kutlu olsun.
+            </p>
+            <div class="pt-4 border-t border-white/15 text-xs text-rosePastel/70">
+                Sevgi ve minnetle hazırlandı ♥ Anneler Günü Özel
+            </div>
+        </div>
+    </footer>
+
+    <!-- Kutlama & Hediye Modalı (alert() yerine şık özel pencere) -->
+    <div id="celebration-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+        <div class="bg-cream border-2 border-rosePastel rounded-3xl max-w-md w-full p-7 text-center shadow-2xl relative transform transition-all scale-95 opacity-0" id="celebration-card">
+            <button type="button" onclick="closeCelebrationModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush text-roseDeep hover:bg-rosePastel flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-full bg-blush border border-rosePastel mx-auto flex items-center justify-center text-3xl mb-4 animate-heartbeat">
+                💐
+            </div>
+
+            <h3 class="font-serif text-3xl font-bold text-roseDeep mb-2">Sevgi Buketin Hazır!</h3>
+            <p class="text-sm text-charcoal/80 leading-relaxed mb-4">
+                <span id="modal-flower-summary" class="font-semibold text-roseDeep"></span> ile hazırladığın bu eşsiz buket, annene olan sonsuz sevgini simgeliyor.
+            </p>
+
+            <div class="bg-white p-4 rounded-2xl border border-rosePastel mb-6">
+                <p id="modal-ribbon-quote" class="font-script text-2xl text-roseDeep"></p>
+            </div>
+
+            <button type="button" onclick="closeCelebrationModal()" class="w-full py-3.5 rounded-full bg-roseDeep text-white font-medium text-sm hover:bg-roseGold transition-colors shadow-md">
+                Teşekkürler, İyi Ki Varsın Anneciğim ♥
+            </button>
+        </div>
+    </div>
+
+    <!-- Bildirim Toast Mesajı -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-roseDeep text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-rosePastel"></i>
+        <span id="toast-text">Mesaj panoya kopyalandı!</span>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. UÇUŞAN YAPRAK VE KALP ANİMASYONLARI
+           ========================================================================== */
+        function createFloatingPetals() {
+            const container = document.getElementById('petals-container');
+            const symbols = ['🌸', '🤍', '🌷', '✨', '🩷'];
+            const petalCount = 16;
+
+            for (let i = 0; i < petalCount; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-petal select-none';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        /* ==========================================================================
+           2. MOBİL MENÜ & TOAST BİLDİRİM YARDIMCISI
+           ========================================================================== */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mobil menü linkine tıklanınca menüyü kapat
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        /* ==========================================================================
+           3. ETKİLEŞİMLİ SEVGİ MEKTUBU & ZARF MANTIĞI
+           ========================================================================== */
+        const presetMessages = [
+            "Hayatımın her anında arkamdaki en güçlü dağ, karanlık günlerimde yolumu aydınlatan en parlak ışık oldun. Sabrın, şefkatin ve karşılıksız sevgin için sana sonsuz teşekkür ederim. Anneler Günün kutlu olsun!",
+            "Bir gülüşünle baharı getiren, sesinle tüm endişelerimi unutturan canım annem... Dünyanın en güzel şiiri senin kalbinde saklı. İyi ki varsın, iyi ki benim annemsin.",
+            "Ne kadar büyürsem büyüyeyim, başımı omzuna yasladığımda dünyanın en huzurlu yerindeyim. Sıcaklığın ve duaların hep üzerimde olsun. Seni kelimelerin anlatabileceğinden çok daha fazla seviyorum."
+        ];
+
+        const momNameInput = document.getElementById('mom-name');
+        const senderNameInput = document.getElementById('sender-name');
+        const letterBodyInput = document.getElementById('letter-body');
+
+        const previewMom = document.getElementById('preview-mom');
+        const previewSender = document.getElementById('preview-sender');
+        const previewBody = document.getElementById('preview-body');
+
+        const envelope = document.getElementById('interactive-envelope');
+        const toggleEnvelopeBtn = document.getElementById('toggle-envelope-btn');
+        const envelopeHint = document.getElementById('envelope-hint');
+
+        function updateLetterPreview() {
+            const momVal = momNameInput.value.trim() || 'Canım Annem';
+            previewMom.textContent = momVal.endsWith(',') ? momVal : momVal + ',';
+            previewSender.textContent = senderNameInput.value.trim() || 'Seni Çok Seven Evladın';
+            previewBody.textContent = letterBodyInput.value.trim() || 'Seni çok seviyorum anneciğim...';
+        }
+
+        momNameInput.addEventListener('input', updateLetterPreview);
+        senderNameInput.addEventListener('input', updateLetterPreview);
+        letterBodyInput.addEventListener('input', updateLetterPreview);
+
+        function applyPresetMessage(index) {
+            letterBodyInput.value = presetMessages[index];
+            updateLetterPreview();
+            if (!envelope.classList.contains('open')) {
+                toggleEnvelope(true);
+            }
+            showToast('Sevgi mesajı mektubuna eklendi ✨');
+        }
+
+        function toggleEnvelope(forceOpen = null) {
+            const isOpen = forceOpen !== null ? forceOpen : !envelope.classList.contains('open');
+            if (isOpen) {
+                envelope.classList.add('open');
+                envelopeHint.innerHTML = '<i class="fa-solid fa-heart text-roseDeep"></i> <span>Zarfı kapatmak için tekrar dokunabilirsin</span>';
+            } else {
+                envelope.classList.remove('open');
+                envelopeHint.innerHTML = '<i class="fa-solid fa-hand-pointer animate-bounce"></i> <span>Mektubu okumak için zarfın üzerindeki mühre dokun</span>';
+            }
+        }
+
+        envelope.addEventListener('click', () => toggleEnvelope());
+        toggleEnvelopeBtn.addEventListener('click', () => toggleEnvelope());
+
+        // Mektubu Panoya Kopyalama (execCommand fallback ile)
+        document.getElementById('copy-letter-btn').addEventListener('click', () => {
+            const fullText = `${previewMom.textContent}\n\n${previewBody.textContent}\n\nSonsuz sevgimle,\n${previewSender.textContent}`;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = fullText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Mektubun kopyalandı! Annene gönderebilirsin 💌');
+            } catch (err) {
+                showToast('Mesaj hazırlandı!');
+            }
+            document.body.removeChild(tempTextArea);
+        });
+
+        /* ==========================================================================
+           4. SEVGİ NEDENLERİ (Çevrilebilir Kartlar)
+           ========================================================================== */
+        const loveReasons = [
+            {
+                icon: 'fa-heart',
+                title: 'Koşulsuz Sevgin',
+                short: 'Hiçbir beklenti olmadan kalbini açışın...',
+                detail: 'Dünyadaki hiçbir sevgi senin şefkatin kadar saf ve karşılıksız değil. Her halimle beni kabul ettiğin ve sarıp sarmaladığın için minnettarım.'
+            },
+            {
+                icon: 'fa-sun',
+                title: 'Sonsuz Sabrın',
+                short: 'En zor anlarımda bile sükunetinle güç verişin...',
+                detail: 'Fırtınalı günlerimde limanım oldun. Sabrınla bana hayatı, hoşgörünle insan olmayı öğrettin.'
+            },
+            {
+                icon: 'fa-mug-hot',
+                title: 'Yuva Sıcaklığın',
+                short: 'Sesini duyduğum an içimi kaplayan huzur...',
+                detail: 'Sen neredeysen benim evim orası. Bir bakışınla tüm yorgunluğumu alan o eşsiz sıcaklığın hiç eksilmesin.'
+            },
+            {
+                icon: 'fa-hands-holding-heart',
+                title: 'Fedakarlığın',
+                short: 'Kendi mutluluğundan önce beni düşünüşün...',
+                detail: 'Benim gülümsemem için kendi yorgunluğunu hiçe saydığın her an için sana ömür boyu borçluyum.'
+            },
+            {
+                icon: 'fa-sparkles',
+                title: 'Bitmeyen Duaların',
+                short: 'Görünmez bir kalkan gibi beni koruyuşun...',
+                detail: 'Attığım her adımda arkamda senin iyi dileklerinin ve dualarının olduğunu bilmek bana dünyanın en büyük cesaretini veriyor.'
+            },
+            {
+                icon: 'fa-face-smile-beam',
+                title: 'Güzel Gülüşün',
+                short: 'Yüzün güldüğünde dünyanın aydınlanması...',
+                detail: 'Senin mutluluğun benim en büyük bayramım. Yüzündeki o güzel tebessüm ömrün boyunca hiç solmasın.'
+            }
+        ];
+
+        function renderLoveReasons() {
+            const grid = document.getElementById('reasons-grid');
+            grid.innerHTML = loveReasons.map((item, idx) => `
+                <div class="flip-card h-64 perspective-1000 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner shadow-lg shadow-rosePastel/25 rounded-3xl">
+                        <!-- Ön Yüz -->
+                        <div class="flip-card-front bg-white border border-rosePastel p-7 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 rounded-2xl bg-blush text-roseDeep flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-roseDeep mb-2">${item.title}</h3>
+                            <p class="text-xs sm:text-sm text-charcoal/70 mb-4">${item.short}</p>
+                            <span class="text-xs font-medium text-roseGold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Notu okumak için dokun
+                            </span>
+                        </div>
+                        <!-- Arka Yüz -->
+                        <div class="flip-card-back bg-gradient-to-br from-roseDeep to-roseGold text-white p-7 flex flex-col items-center justify-center text-center">
+                            <i class="fa-solid fa-heart text-rosePastel text-xl mb-3"></i>
+                            <p class="font-serif text-lg sm:text-xl leading-relaxed italic">
+                                "${item.detail}"
+                            </p>
+                            <span class="mt-4 text-[11px] uppercase tracking-widest text-rosePastel/80">Seni Çok Seviyorum</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           5. ANI DUVARI FOTOĞRAF YÜKLEME ÖNİZLEMESİ
+           ========================================================================== */
+        const photoUploadInput = document.getElementById('photo-upload');
+        const customPhotoImg = document.getElementById('custom-photo-img');
+        const customPhotoPlaceholder = document.getElementById('custom-photo-placeholder');
+        const customPolaroidSlot = document.getElementById('custom-polaroid-slot');
+
+        photoUploadInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                customPhotoImg.src = event.target.result;
+                customPhotoImg.classList.remove('hidden');
+                customPhotoPlaceholder.classList.add('hidden');
+                customPolaroidSlot.classList.remove('border-2', 'border-dashed', 'border-rosePastel');
+                showToast('Anınız duvara eklendi! Altındaki yazıyı düzenleyebilirsiniz 📸');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        /* ==========================================================================
+           6. SANAL SEVGİ BUKETİ OLUŞTURUCU & KUTLAMA EFEKTİ
+           ========================================================================== */
+        const flowerCatalog = {
+            rose: { emoji: '🌹', name: 'Gül', meaning: 'Sonsuz Aşk' },
+            tulip: { emoji: '🌷', name: 'Lale', meaning: 'Zarafet' },
+            daisy: { emoji: '🌼', name: 'Papatya', meaning: 'Saf Sevgi' },
+            lily: { emoji: '🌸', name: 'Bahar Çiçeği', meaning: 'Bağlılık' }
+        };
+
+        let selectedFlowers = ['rose', 'tulip', 'daisy', 'lily', 'rose'];
+
+        function renderBouquet() {
+            const stage = document.getElementById('bouquet-stage');
+            const countEl = document.getElementById('flower-count');
+            const badgeEl = document.getElementById('bouquet-meaning-badge');
+
+            countEl.textContent = selectedFlowers.length;
+
+            if (selectedFlowers.length === 0) {
+                stage.innerHTML = '<p class="text-xs text-charcoal/50 italic mb-12">Sol taraftan çiçek seçerek buketini oluşturmaya başla...</p>';
+                badgeEl.textContent = 'Henüz çiçek seçilmedi';
+                return;
+            }
+
+            // Benzersiz anlamları rozete yaz
+            const uniqueMeanings = [...new Set(selectedFlowers.map(type => flowerCatalog[type].meaning))];
+            badgeEl.textContent = uniqueMeanings.join(' • ');
+
+            // Çiçekleri yarım daire / katmanlı buket düzeninde konumlandır
+            stage.innerHTML = selectedFlowers.map((type, index) => {
+                const total = selectedFlowers.length;
+                const spread = Math.min(total * 14, 150);
+                const offsetX = total === 1 ? 0 : -spread / 2 + (index / (total - 1)) * spread;
+                const arcY = Math.abs(offsetX) * 0.25 + (index % 2 === 0 ? 0 : 14);
+                const rotation = (offsetX / 4).toFixed(1);
+
+                return `
+                    <span class="flower-item absolute select-none cursor-pointer text-4xl sm:text-5xl drop-shadow-sm hover:scale-125 transition-transform"
+                          style="left: calc(50% + ${offsetX}px - 22px); bottom: ${24 - arcY}px; --rot: ${rotation}deg; z-index: ${10 + (index % 5)};"
+                          title="Çıkarmak için tıkla (${flowerCatalog[type].name})"
+                          onclick="removeFlower(${index})">
+                        ${flowerCatalog[type].emoji}
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function addFlower(type) {
+            if (selectedFlowers.length >= 15) {
+                showToast('Buketimiz en fazla 15 çiçek alabiliyor 💐');
+                return;
+            }
+            selectedFlowers.push(type);
+            renderBouquet();
+        }
+
+        function removeFlower(index) {
+            selectedFlowers.splice(index, 1);
+            renderBouquet();
+        }
+
+        function clearBouquet() {
+            selectedFlowers = [];
+            renderBouquet();
+        }
+
+        // Kurdele notunu canlı güncelle
+        const bouquetNoteInput = document.getElementById('bouquet-note-input');
+        const bouquetRibbonText = document.getElementById('bouquet-ribbon-text');
+
+        bouquetNoteInput.addEventListener('input', () => {
+            const val = bouquetNoteInput.value.trim() || 'Dünyanın en güzel annesine sevgilerimle...';
+            bouquetRibbonText.textContent = `"${val}"`;
+        });
+
+        // Buketi Hediye Et & Konfeti/Kalp Yağmuru
+        const celebrationModal = document.getElementById('celebration-modal');
+        const celebrationCard = document.getElementById('celebration-card');
+
+        document.getElementById('present-bouquet-btn').addEventListener('click', () => {
+            if (selectedFlowers.length === 0) {
+                showToast('Lütfen önce buketine en az bir çiçek ekle 🌸');
+                return;
+            }
+
+            // Çiçek özetini oluştur
+            const counts = {};
+            selectedFlowers.forEach(t => {
+                const name = flowerCatalog[t].name;
+                counts[name] = (counts[name] || 0) + 1;
+            });
+            const summaryText = Object.entries(counts).map(([name, count]) => `${count} ${name}`).join(', ');
+
+            document.getElementById('modal-flower-summary').textContent = summaryText;
+            document.getElementById('modal-ribbon-quote').textContent = bouquetRibbonText.textContent;
+
+            // Modalı aç
+            celebrationModal.classList.remove('hidden');
+            celebrationModal.classList.add('flex');
+            setTimeout(() => {
+                celebrationCard.classList.remove('scale-95', 'opacity-0');
+                celebrationCard.classList.add('scale-100', 'opacity-100');
+            }, 20);
+
+            triggerHeartBurst();
+        });
+
+        function closeCelebrationModal() {
+            celebrationCard.classList.add('scale-95', 'opacity-0');
+            celebrationCard.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => {
+                celebrationModal.classList.add('hidden');
+                celebrationModal.classList.remove('flex');
+            }, 250);
+        }
+
+        function triggerHeartBurst() {
+            const burstSymbols = ['❤️', '🌸', '💖', '🌷', '✨', '💐'];
+            for (let i = 0; i < 36; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = burstSymbols[i % burstSymbols.length];
+                particle.style.position = 'fixed';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.fontSize = (Math.random() * 16 + 16) + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '60';
+                particle.style.transition = 'all 1.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                document.body.appendChild(particle);
+
+                const angle = (Math.PI * 2 * i) / 36;
+                const velocity = 120 + Math.random() * 240;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 60;
+
+                requestAnimationFrame(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px) scale(0.6) rotate(${Math.random() * 360}deg)`;
+                    particle.style.opacity = '0';
+                });
+
+                setTimeout(() => particle.remove(), 1450);
+            }
+        }
+
+        // Sayfa Yüklendiğinde Başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingPetals();
+            renderLoveReasons();
+            renderBouquet();
+        });
+    </script>
+</body>
+</html>
